@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğretmen Maaş ve Ek Ders Hesaplama</title>
+<meta name="description" content="Öğretmen maaşı ve ek ders ücretini birkaç seçimle hesaplayın. Önce ek ders muhasebeleşir kuralına uygun, KBS bordrolarıyla doğrulandı.">
+<meta name="author" content="Nevzat KOPARAN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%231f3d66'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' font-family='sans-serif' fill='%23ffffff'%3E₺%3C/text%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-G7WXCBQ7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-7ZPxVl5C.css">
+</head>
+<body>
+<div id="sahne" aria-hidden="true"></div>
+
+<main class="duzen">
+  <section class="panel" aria-label="Bilgileriniz">
+    <header class="baslik">
+      <p class="ust-baslik">Öğretmen bordro hesabı</p>
+      <h1>Maaş ve Ek Ders Hesaplama</h1>
+      <p>Bilgilerinizi girin; net maaşınız, ek dersiniz ve kesintileriniz anında hesaplanır.</p>
+      <a class="rehber" href="./maas-nasil-hesaplanir.html">Maaş nasıl hesaplanır? <span aria-hidden="true">→</span></a>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <div class="grup">
+        <div class="satir2">
+          <label class="alan" id="yilAlan" hidden><span>Yıl</span><select id="yil"></select></label>
+          <label class="alan"><span>Hangi ayın maaşı?</span><select id="ay"></select></label>
+        </div>
+        <div class="satir2">
+          <label class="alan"><span>Kadro derecesi</span><select id="derece"></select></label>
+          <label class="alan"><span>Kademe</span><select id="kademe"></select></label>
+        </div>
+        <label class="alan"><span>Hizmet yılı</span>
+          <div class="sayac"><button type="button" data-azalt="hizmet" aria-label="Azalt">−</button><input id="hizmet" type="number" min="0" max="45" value="10" inputmode="numeric"><button type="button" data-artir="hizmet" aria-label="Artır">+</button></div>
+        </label>
+        <p class="ipucu">Derece ve kademe bordronuzda “Derece / Kademe” olarak yazar (ör. 3/1).</p>
+      </div>
+
+      <div class="grup">
+        <span class="etk">Kariyer basamağı</span>
+        <div class="segment" role="radiogroup" data-ad="kariyer">
+          <label><input type="radio" name="kariyer" value="ogretmen" checked><span>Öğretmen</span></label>
+          <label><input type="radio" name="kariyer" value="uzman"><span>Uzman</span></label>
+          <label><input type="radio" name="kariyer" value="bas"><span>Başöğretmen</span></label>
+        </div>
+        <label class="alan"><span>Görev</span><select id="gorev"></select></label>
+      </div>
+
+      <div class="grup">
+        <span class="etk">Aile</span>
+        <label class="anahtar"><input type="checkbox" id="aile"><span>Evliyim, eşim çalışmıyor</span></label>
+        <div class="satir2">
+          <label class="alan"><span>0–6 yaş çocuk</span>
+            <div class="sayac"><button type="button" data-azalt="c06" aria-label="Azalt">−</button><input id="c06" type="number" min="0" max="10" value="0" inputmode="numeric"><button type="button" data-artir="c06" aria-label="Artır">+</button></div>
+          </label>
+          <label class="alan"><span>6 yaş üstü çocuk</span>
+            <div class="sayac"><button type="button" data-azalt="c6" aria-label="Azalt">−</button><input id="c6" type="number" min="0" max="10" value="0" inputmode="numeric"><button type="button" data-artir="c6" aria-label="Artır">+</button></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="grup">
+        <span class="etk">Sendika</span>
+        <label class="anahtar"><input type="checkbox" id="sendika"><span>Sendika üyesiyim</span></label>
+        <div id="sendikaAlan" class="ic" hidden>
+          <p class="ipucu">Toplu sözleşme ikramiyesi her ay maaşa eklenir. Aidat, damga vergisine tabi brüt gelirin binde 5'i olarak hesaplanır.</p>
+          <label class="alan"><span>Aidat (₺, bordronuzda farklıysa)</span><input id="aidat" type="number" min="0" step="0.01" placeholder="Boş: otomatik hesaplanır" inputmode="decimal"></label>
+        </div>
+      </div>
+
+      <div class="grup">
+        <span class="etk">Ek ders <small>(bu ay toplam saat)</small></span>
+        <span class="etk ince">Öğrenim durumu</span>
+        <div class="segment" role="radiogroup">
+          <label><input type="radio" name="ogrenim" value="lisans" checked><span>Lisans</span></label>
+          <label><input type="radio" name="ogrenim" value="yl"><span>Yüksek lisans</span></label>
+          <label><input type="radio" name="ogrenim" value="dr"><span>Doktora</span></label>
+        </div>
+        <div id="edSik" class="ekders"></div>
+        <details class="acilir">
+          <summary>Diğer ek ders türleri</summary>
+          <div id="edDiger" class="ekders"></div>
+        </details>
+      </div>
+
+      <details class="acilir grup">
+        <summary>Bordroma göre daha kesin hesap</summary>
+        <label class="alan"><span>Geçen aylar vergi matrahı (₺)</span><input id="gecen" type="number" min="0" step="0.01" placeholder="Boş bırakılabilir" inputmode="decimal"></label>
+        <p class="ipucu">Maaş bordronuzdaki “Geçen Aylar Vergi Matrahı”. Girilirse gelir vergisi kuruşu kuruşuna çıkar; boşsa tahmin edilir.</p>
+        <label class="alan"><span>Ek ders brütü (₺, bordrodan)</span><input id="edElle" type="number" min="0" step="0.01" placeholder="Boş: saatlerden hesaplanır" inputmode="decimal"></label>
+        <label class="anahtar"><input type="checkbox" id="mali"><span>Mali sorumlu / taşınır kayıt yetkilisiyim</span></label>
+        <label class="alan"><span>Yan ödeme tutarı (₺, bordronuzda farklıysa)</span><input id="yanElle" type="number" min="0" step="0.01" placeholder="Boş: göreve göre hesaplanır" inputmode="decimal"></label>
+        <p class="ipucu">İş güçlüğü / iş riski gibi ilave puanınız varsa bordrodaki “Yan Ödeme Aylık” tutarını yazın.</p>
+        <label class="alan"><span>Teknik öğretmen (meslek dersi) grubu</span>
+          <select id="teknik">
+            <option value="">Değilim</option>
+            <option value="a">A grubu (Elektrik-Elektronik, Bilişim, Makine…)</option>
+            <option value="b">B grubu (İnşaat, Kimya, Mobilya…)</option>
+            <option value="c">C grubu (Gıda, Sağlık, Laboratuvar…)</option>
+            <option value="d">D grubu (Giyim, Grafik, Güzellik…)</option>
+            <option value="e">E grubu (Büro, Çocuk Gelişimi, Muhasebe…)</option>
+          </select>
+        </label>
+        <label class="anahtar" id="teknik2Alan" hidden><input type="checkbox" id="teknik2"><span>2 yıllık yükseköğrenim mezunuyum</span></label>
+        <label class="alan"><span>Engellilik indirimi</span>
+          <select id="engel"><option value="0">Yok</option><option value="1">1. derece (%80+)</option><option value="2">2. derece (%60–79)</option><option value="3">3. derece (%40–59)</option></select>
+        </label>
+        <label class="anahtar"><input type="checkbox" id="bes"><span>BES kesintim var</span></label>
+        <label class="anahtar"><input type="checkbox" id="e5434"><span>2008 öncesi memurum (5434, Emekli Sandığı)</span></label>
+      </details>
+    </form>
+
+    <footer class="alt">
+      <p>Sonuçlar bilgilendirme amaçlıdır; kesin tutar için KBS bordronuza bakın. Hesap, Kasım 2026 KBS bordrolarıyla doğrulanmıştır.</p>
+      <p><a href="./maas-nasil-hesaplanir.html">Maaş nasıl hesaplanır? Adım adım anlatım</a></p>
+      <p class="imza">Hazırlayan: <b>Nevzat KOPARAN</b></p>
+    </footer>
+  </section>
+
+  <section class="sonuc" aria-live="polite" aria-label="Sonuç">
+    <div class="kart">
+      <div class="donem" id="donem"></div>
+      <div class="rakamlar">
+        <div class="r maas"><span>Net maaş</span><b id="nMaas">0 ₺</b></div>
+        <div class="r ekders"><span>Net ek ders</span><b id="nEd">0 ₺</b></div>
+        <div class="r toplam"><span>Ele geçen toplam</span><b id="nTop">0 ₺</b></div>
+      </div>
+      <div class="ayrinti">
+        <h2 class="kutu-baslik">Kesintiler nereden düştü?</h2>
+        <div id="dagilim"></div>
+        <h2 class="kutu-baslik">Asgari ücret vergi istisnası</h2>
+        <div id="istisna"></div>
+      </div>
+      <div class="lejant"><span><i class="c-maas"></i>Maaş</span><span><i class="c-ed"></i>Ek ders</span><span><i class="c-kes"></i>Kesinti</span><span><i class="c-ist"></i>İstisna</span></div>
+      <p class="uyari" id="uyari" hidden></p>
+      <button type="button" id="dokumAc" class="dugme">Ayrıntılı döküm</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="dokum" aria-labelledby="dokumBaslik">
+  <form method="dialog" class="dokum-ust"><h2 id="dokumBaslik">Ayrıntılı döküm</h2><button class="kapat" aria-label="Kapat">✕</button></form>
+  <div id="dokumIcerik"></div>
+  <p class="imza">Hazırlayan: Nevzat KOPARAN</p>
+</dialog>
+
+</body>
+</html>

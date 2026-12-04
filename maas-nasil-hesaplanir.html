@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğretmen Maaşı Nasıl Hesaplanır</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: learning, plain words for a complete beginner
+   IDEA a payslip taken apart: every line is "a number × one of three coefficients"
+   PICTURE three coefficient plates feeding one long stacked salary bar, coloured by which coefficient made each piece, then deductions peel off to the net
+   COLOUR deep transit green ground up top, lime = maaş katsayısı, coral = taban katsayısı, sky = yan ödeme katsayısı; white below
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT title across the top, plates in a row of three, bar full width beneath; below, bands: words, the payslip, deductions matrix, tax by month, raises. Phone: everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#11201c,#e8f1ed);--mut:light-dark(#4d5f59,#a5b8b1);--line:light-dark(#dbe4e0,#24352f);--panel:light-dark(#f3f5f8,#141b26);--hero:#1f3d66;--hero2:#173052;--lime:#c6ef6a;--coral:#ff6f59;--sky:#7cc8ff;--limeD:light-dark(#4b7d0f,#c6ef6a);--coralD:light-dark(#c8412b,#ff8a77);--skyD:light-dark(#1666a8,#7cc8ff);--cut:light-dark(#8a2a1c,#ff9b8a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin-bottom:4px}
+p{margin:0 0 10px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:#f2f8f5}
+.hero .lead{font-size:18px;color:#d3deec;margin-top:12px;max-width:62ch}
+.geri{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 12px}
+.geri:hover{background:rgba(255,255,255,.1)}
+.geri:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.imza{margin-top:6px}
+.hero b{color:#fff}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 22px}
+.plate{background:var(--hero2);border-radius:14px;padding:16px 18px 14px;border-top:6px solid var(--c);position:relative}
+.plate .nm{font-weight:600;color:#fff;font-size:16px}
+.plate .val{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);color:var(--c);line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.plate .use{font-size:14px;color:#b9c8dc}
+.plate .ex{margin-top:8px;font-size:14px;color:#e8eef6;background:rgba(255,255,255,.06);border-radius:8px;padding:6px 9px}
+.plate .ex b{color:var(--c)}
+.barhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.barhead .who{color:#d3deec;font-size:15px}
+.bar{display:flex;height:64px;border-radius:10px;overflow:hidden;background:#122848}
+.seg{height:100%;transition:width .5s ease;border-right:2px solid var(--hero)}
+.seg:last-child{border-right:0}
+.s-g{background:var(--lime)}
+.s-e{background:repeating-linear-gradient(135deg,var(--lime) 0 9px,#a9d84a 9px 14px)}
+.s-t{background:var(--coral)}
+.s-y{background:var(--sky)}
+.s-x{background:#e4f5c4}
+.cutbar{display:flex;height:30px;margin-top:6px;border-radius:8px;overflow:hidden}
+.cutbar .net{background:#2c5d8f;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.cutbar .ded{background:repeating-linear-gradient(45deg,#ff6f59 0 6px,#d9563f 6px 12px)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px 22px;margin-top:16px;font-size:15px}
+.legend div{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.12);padding:4px 0}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}
+.legend span{flex:1}
+.legend em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.totals div{border-top:1px solid rgba(255,255,255,.25);padding-top:8px}
+.totals small{display:block;color:#b9c8dc;font-size:14px}
+.totals strong{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,3vw,32px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.totals .n strong{color:var(--lime);font-size:clamp(28px,4vw,44px)}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px 14px;margin-top:22px;background:rgba(0,0,0,.18);border-radius:12px;padding:14px}
+.ctrl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#d3deec}
+.ctrl select,.ctrl input[type=number]{font:16px Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid #4a6a95;background:#122848;color:#fff;padding:0 10px}
+.ctrl .chk{flex-direction:row;align-items:center;gap:10px;min-height:44px;align-self:end}
+.ctrl input[type=checkbox]{width:22px;height:22px;accent-color:#c6ef6a}
+.ctrl select:focus-visible,.ctrl input:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+.note{font-size:14px;color:var(--mut)}
+.hero .note{color:#aebfd6;margin-top:10px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px 28px;margin-top:14px}
+.words div{border-top:3px solid var(--ink);padding-top:10px}
+.words p{font-size:16px;color:var(--mut);margin:0}
+.words .f{font-family:"Inter Tight",sans-serif;font-weight:700;color:var(--ink);font-size:17px;margin:6px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.side{background:var(--panel);border-radius:14px;padding:18px 20px;position:sticky;top:16px}
+.side ol{margin:8px 0 0;padding-left:20px}
+.side li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;border-bottom:2px solid var(--ink);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.calc{color:var(--mut);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+tr.sum td{font-weight:700;border-bottom:2px solid var(--ink)}
+tr.cut td.r{color:var(--cut)}
+tr.net td{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:800;border-bottom:0;color:var(--limeD)}
+.sub{font-size:14px;color:var(--mut);display:block}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.y{color:var(--limeD);font-weight:700}
+.n0{color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:16px}
+.mo{border-radius:8px;padding:8px 4px;text-align:center;font-size:13px;color:#11201c}
+.mo b{display:block;font-size:15px}
+.mo span{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d15{background:#d9f3a4}.d20{background:#ffd27a}.d27{background:#ff9d8c}.d35{background:#ff6f59}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--mut)}
+.keyrow i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.dumb{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-top:12px}
+.track{position:relative;height:28px}
+.track .ln{position:absolute;top:13px;height:3px;background:var(--line)}
+.track .dot{position:absolute;top:6px;width:16px;height:16px;border-radius:50%;margin-left:-8px}
+.dumb .pct{font-family:"Inter Tight",sans-serif;font-weight:700;white-space:nowrap}
+.callout{border-left:4px solid var(--coralD);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin-top:16px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.plates{grid-template-columns:minmax(0,1fr)}.totals{grid-template-columns:minmax(0,1fr)}.bar{height:48px}.months{grid-template-columns:repeat(4,minmax(0,1fr))}.dumb{grid-template-columns:minmax(0,1fr) auto}.dumb .track{grid-column:1/-1;order:3}table{font-size:14px}td.calc{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<div class="wrap">
+<a class="geri" href="./index.html"><span aria-hidden="true">←</span> Hesaplama sayfasına dön</a>
+<h1>Öğretmen maaşı: 3 katsayı, bir çarpım tablosu</h1>
+<p class="lead">Bordrodaki neredeyse her satır aynı şekilde bulunur: <b>bir sayı × bir katsayı</b>. Sayılar (gösterge, puan, oran) kanunda yazar ve pek değişmez. Katsayılar ise her Ocak ve Temmuz'da güncellenir. Zam dediğimiz şey, bu üç katsayının büyümesidir.</p>
+
+<div class="plates">
+  <div class="plate" style="--c:var(--lime)"><div class="nm">Maaş (aylık) katsayısı</div><div class="val">1,575512</div><div class="use">Göstergeleri TL'ye çevirir. Maaşın çoğu bundan çıkar.</div><div class="ex">Örnek: 3600 ek gösterge × 1,575512 = <b>5.671,84 ₺</b></div></div>
+  <div class="plate" style="--c:var(--coral)"><div class="nm">Taban aylık katsayısı</div><div class="val">25,794915</div><div class="use">Herkese aynı tutar: 1.000 × bu katsayı.</div><div class="ex">1.000 × 25,794915 = <b>25.794,92 ₺</b></div></div>
+  <div class="plate" style="--c:var(--sky)"><div class="nm">Yan ödeme katsayısı</div><div class="val">0,499649</div><div class="use">Görev puanını TL'ye çevirir.</div><div class="ex">Öğretmen 750 puan × 0,499649 = <b>374,74 ₺</b></div></div>
+</div>
+
+<div class="barhead"><h3 style="color:#fff">Örnek bir maaşın parçaları</h3><span class="who" id="who"></span></div>
+<div class="bar" id="bar" role="img" aria-label="Brüt maaşın kalemlere göre dağılımı"></div>
+<div class="cutbar" id="cutbar"></div>
+<div class="legend" id="legend"></div>
+<div class="totals">
+  <div><small>Brüt (eline geçmeden önce)</small><strong id="tBrut"></strong></div>
+  <div><small>Kesintiler</small><strong id="tKes"></strong></div>
+  <div class="n"><small>Net (hesabına yatan)</small><strong id="tNet"></strong></div>
+</div>
+
+<div class="ctrl" id="ctrl">
+  <label>Ay<select id="ay"></select></label>
+  <label>Derece<select id="der"></select></label>
+  <label>Kademe<select id="kad"></select></label>
+  <label>Hizmet yılı<input type="number" id="yil" min="0" max="45" value="8"></label>
+  <label>Kariyer<select id="kar"><option>Öğretmen</option><option>Uzman öğretmen</option><option>Başöğretmen</option></select></label>
+  <label>Görev<select id="gor"></select></label>
+  <label>0–6 yaş çocuk<input type="number" id="c06" min="0" max="9" value="1"></label>
+  <label>6 yaş üstü çocuk<input type="number" id="c6" min="0" max="9" value="0"></label>
+  <label class="chk"><input type="checkbox" id="aile" checked>Eşi çalışmıyor (aile yardımı)</label>
+</div>
+<p class="note">Örnek kişi değerleri değiştirilebilir. Temmuz–Aralık 2026 katsayılarıyla, 5510'lu, ek derssiz, sendikasız ve BES'siz hesaplanır. Önceki ayların vergi matrahı, bu ayınki × geçen ay sayısı diye tahmin edilir.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Önce kelimeler</h2>
+<p class="note">Bordroda geçen her terim, tek cümlede.</p>
+<div class="words">
+  <div><h3>Gösterge</h3><p>Derecene ve kademene karşılık gelen sabit bir sayı. Para değil, puan gibidir.</p><p class="f">9. derece 1. kademe = 620</p></div>
+  <div><h3>Katsayı</h3><p>Puanı paraya çeviren çarpan. Hükümet her 6 ayda bir belirler.</p><p class="f">Gösterge × katsayı = TL</p></div>
+  <div><h3>Ek gösterge</h3><p>Derece yükseldikçe göstergenin üstüne eklenen ilave puan. Emekli maaşını da büyütür.</p><p class="f">Öğretmende 1. derece 3600, 9. derecede yok</p></div>
+  <div><h3>EDMA</h3><p>En yüksek devlet memuru aylığı. Tazminatlar bunun yüzdesi olarak hesaplanır.</p><p class="f">9.500 × maaş katsayısı = 14.967,36 ₺</p></div>
+  <div><h3>Brüt ve net</h3><p>Brüt, kesintilerden önceki toplamdır. Net, kesintilerden sonra hesaba yatan tutar.</p><p class="f">Net = brüt − kesintiler</p></div>
+  <div><h3>Matrah</h3><p>Bir kesintinin üzerinden hesaplandığı tutar. Her kalem her matraha girmez.</p><p class="f">Vergi = matrah × oran</p></div>
+  <div><h3>Kesenek</h3><p>Emeklilik için maaştan kesilen pay. 5510'lularda %9, sağlık sigortası (GSS) için ayrıca %5.</p><p class="f">Kesenek matrahı × %14</p></div>
+  <div><h3>Asgari ücret istisnası</h3><p>Herkes, asgari ücretin vergisi kadar vergiden muaftır. Bu tutar her ay vergiden düşülür.</p><p class="f">Önce ek ders kullanır, kalanı maaşa geçer</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap two">
+<div>
+<h2>Bordro satır satır: hepsi bir çarpım</h2>
+<p class="note">Yukarıdaki örneğin hesabı. Renk, satırın hangi katsayıdan geldiğini gösterir.</p>
+<div class="scroll"><table class="stack" id="fis"><thead><tr><th>Kalem</th><th>Nasıl hesaplanır</th><th class="r">Tutar</th></tr></thead><tbody></tbody></table></div>
+</div>
+<aside class="side">
+<h3>Dört adımda maaş</h3>
+<ol>
+<li><b>Göstergeleri bul.</b> Derece/kademe göstergesi, ek gösterge, kıdem (yıl × 20), görev puanı.</li>
+<li><b>Katsayıyla çarp.</b> Göstergeler maaş katsayısıyla, 1.000 taban katsayısıyla, görev puanı yan ödeme katsayısıyla çarpılır.</li>
+<li><b>Tazminatları ekle.</b> EDMA (9.500 × maaş katsayısı) × oran: özel hizmet tazminatı, ek ödeme %65, varsa uzman/başöğretmen tazminatı.</li>
+<li><b>Kesintileri düş.</b> Kesenek ve GSS, gelir vergisi, damga vergisi. Kalan tutar net maaştır.</li>
+</ol>
+<div class="keyrow" style="margin-top:14px">
+<span><i style="background:var(--lime)"></i>maaş katsayısı</span>
+<span><i style="background:repeating-linear-gradient(135deg,#c6ef6a 0 5px,#a9d84a 5px 8px)"></i>EDMA üzerinden</span>
+<span><i style="background:var(--coral)"></i>taban katsayısı</span>
+<span><i style="background:var(--sky)"></i>yan ödeme katsayısı</span>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Hangi kesinti hangi kalemden kesilir?</h2>
+<p>Her kalem her kesintiye girmez. Bu yüzden "brüt × oran" diye hesap yapılamaz. Önce her kesinti için kendi matrahı toplanır.</p>
+<div class="scroll"><table class="mx" id="mx"><thead><tr><th>Kalem</th><th>Kesenek + GSS<br><span class="sub">%9 + %5</span></th><th>Gelir vergisi<br><span class="sub">%15 / 20 / 27</span></th><th>Damga vergisi<br><span class="sub">binde 7,59</span></th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:10px">Bu kurallar Kasım 2026 KBS bordrolarıyla kontrol edildi: kesenek, vergi matrahı ve damga kuruşu kuruşuna tuttu.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>Vergi yıl içinde neden artar?</h2>
+<p>Gelir vergisi her ay sıfırdan hesaplanmaz. Ocak'tan beri biriken matrah 190.000 ₺'yi geçince oran %15'ten %20'ye, 400.000 ₺'yi geçince %27'ye çıkar. Asgari ücretin istisnası da yıl içinde değişir. Bu yüzden aynı kişinin neti yılın sonuna doğru düşer.</p>
+<div class="months" id="months"></div>
+<div class="keyrow"><span><i class="d15"></i>%15 dilimi</span><span><i class="d20"></i>%20 dilimi</span><span><i class="d27"></i>%27 dilimi</span><span>Kutudaki tutar: o ayın neti (örnek kişi, ek derssiz)</span></div>
+<div class="callout"><b>Ek ders önce muhasebeleşir.</b> Ek ders bordrosu maaştan önce hazırlandığı için asgari ücret istisnasını önce ek ders kullanır, kalanı maaşa geçer. Ek dersi yüksek olanın istisnası ek derste biter ve maaştan vergi istisnasız kesilir. Ek ders matrahı biriken matraha da eklendiği için kişi üst dilime daha erken geçer.</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Zam nasıl gelir?</h2>
+<p>Göstergeler aynı kalır, sadece katsayılar büyür. Ocak 2026'dan Temmuz 2026'ya üç katsayı da %13,52 arttı. Bu yüzden gösterge × katsayı ile hesaplanan her kalem aynı oranda yükseldi.</p>
+<div id="dumb"></div>
+<p class="note" style="margin-top:14px">Yeni katsayılar Hazine ve Maliye Bakanlığı'nın "mali ve sosyal haklar" genelgesiyle her Ocak ve Temmuz başında açıklanır.</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap note">
+<p>Kaynak: Temmuz–Aralık 2026 katsayıları (HMB 5 sıra no.lu genelge), 2026 gelir vergisi tarifesi, brüt asgari ücret 33.030 ₺. Örnek bir öğretim aracıdır. Ek ders, sendika aidatı, toplu sözleşme ikramiyesi, BES ve sakatlık indirimi bu sayfada yoktur. Kendi maaşınızı ve ek dersinizi hesaplamak için <a href="./index.html">hesaplama sayfasını</a> kullanın; kesin tutar için KBS bordronuza bakın.</p>
+<p class="imza">Hazırlayan: <b>Nevzat KOPARAN</b></p>
+</div>
+</footer>
+
+<script>
+{
+const K=1.575512,T=25.794915,Y=0.499649,K0=1.387871,T0=22.722793,Y0=0.440141;
+const EDMA=9500*K,ASG=33030,DMG=0.00759;
+const G=[[1320,1380,1440,1500],[1155,1210,1265,1320,1380,1440],[1020,1065,1110,1155,1210,1265,1320,1380],[915,950,985,1020,1065,1110,1155,1210,1265],[835,865,895,915,950,985,1020,1065,1110],[760,785,810,835,865,895,915,950,985],[705,720,740,760,785,810,835,865,895],[660,675,690,705,720,740,760,785,810],[620,630,645,660,675,690,705,720,740],[590,600,610,620,630,645,660,675,690],[560,570,580,590,600,610,620,630,645],[545,550,555,560,570,580,590,600,610],[530,535,540,545,550,555,560,570,580],[515,520,525,530,535,540,545,550,555],[500,505,510,515,520,525,530,535,540]];
+const EG=[3600,3000,2200,2100,1800,1700,1500,1400];
+const OHT=[1.2056,1.1556,1.0556],UZ=[0.6,0.5,0.5],BAS=[1.2,1,1];
+const GOR=[["Öğretmen",750],["Müdür yardımcısı",1150],["Okul müdürü",1175],["Anadolu / MTAL müdür yardımcısı",1650],["Anadolu / MTAL müdürü",1675]];
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const DIL=[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[1e15,.40]];
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const tl=x=>x.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺";
+const nf=(x,d)=>x.toLocaleString("tr-TR",{minimumFractionDigits:d||0,maximumFractionDigits:d||6});
+const tax=x=>{let t=0,lo=0;for(const[hi,o]of DIL){if(x>lo)t+=(Math.min(x,hi)-lo)*o;lo=hi}return t};
+const rate=x=>{for(const[hi,o]of DIL)if(x<=hi)return o;return .4};
+const asgM=r2(ASG*.85);
+const ist=ay=>r2(tax(asgM*ay)-tax(asgM*(ay-1)));
+const $=id=>document.getElementById(id);
+
+$("ay").innerHTML=AY.map((a,i)=>`<option value="${i+1}"${i===9?" selected":""}>${a}</option>`).join("");
+$("der").innerHTML=G.map((_,i)=>`<option value="${i+1}"${i===5?" selected":""}>${i+1}. derece</option>`).join("");
+$("gor").innerHTML=GOR.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");
+const fillKad=(keep)=>{const d=+$("der").value,n=G[d-1].length;$("kad").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}. kademe</option>`).join("");$("kad").value=Math.min(keep||1,n)};
+fillKad(3);
+
+function calc(s,ay){
+  const g=G[s.d-1][s.k-1],grp=s.d<=2?0:s.d<=4?1:2,eg=EG[s.d-1]||0,yil=Math.min(s.y,25);
+  const kr=s.kar===1?UZ[grp]:s.kar===2?BAS[grp]:0;
+  const it=[
+    {n:"Aylık",c:"g",f:`${g} gösterge × ${nf(K)}`,v:r2(g*K),k:1,v1:1,d:1,w:"Derece ve kademenin göstergesi"},
+    {n:"Taban aylık",c:"t",f:`1.000 × ${nf(T)}`,v:r2(1000*T),k:1,v1:1,d:1,w:"Herkese eşit"},
+    {n:"Kıdem aylığı",c:"g",f:`${yil} yıl × 20 × ${nf(K)}`,v:r2(yil*20*K),k:1,v1:1,d:1,w:"Her hizmet yılı 20 gösterge, en çok 25 yıl"},
+    {n:"Ek gösterge",c:"g",f:`${eg} × ${nf(K)}`,v:r2(eg*K),k:1,v1:1,d:1,w:"Dereceye bağlı ilave puan"},
+    {n:"Yan ödeme",c:"y",f:`${GOR[s.gor][1]} puan × ${nf(Y)}`,v:r2(GOR[s.gor][1]*Y),k:0,v1:1,d:1,w:"Görevin güçlüğü için"},
+    {n:"Özel hizmet tazminatı",c:"e",f:`EDMA × %${nf(OHT[grp]*100,2)}`,v:r2(EDMA*OHT[grp]),k:1,v1:0,d:1,w:"Fiilen öğretmenlik karşılığı"},
+    {n:s.kar===2?"Başöğretmen tazminatı":"Uzman öğretmen tazminatı",c:"e",f:`EDMA × %${nf(kr*100)}`,v:r2(EDMA*kr),k:0,v1:0,d:1,w:"Kariyer basamağı",hide:!kr},
+    {n:"Ek ödeme (666 KHK)",c:"e",f:"EDMA × %65",v:r2(EDMA*.65),k:0,v1:0,d:1,w:"Tüm öğretmenlere"},
+    {n:"İlave ödeme (375 KHK)",c:"g",f:`15.965 × ${nf(K)}`,v:r2(15965*K),k:0,v1:0,d:1,w:"Sabit gösterge, sadece damga kesilir"},
+    {n:"Aile yardımı",c:"x",f:`2.273 × ${nf(K)}`,v:s.aile?r2(2273*K):0,k:0,v1:0,d:0,w:"Eşi çalışmayana",hide:!s.aile},
+    {n:"Çocuk yardımı",c:"x",f:`(${s.c06}×500 + ${s.c6}×250) × ${nf(K)}`,v:r2((s.c06*500+s.c6*250)*K),k:0,v1:0,d:0,w:"Çocuk başına",hide:!(s.c06+s.c6)}
+  ];
+  const brut=r2(it.reduce((a,x)=>a+x.v,0));
+  const km=r2(it.filter(x=>x.k).reduce((a,x)=>a+x.v,0));
+  const kes=r2(km*.09),gss=r2(km*.05);
+  const vm=r2(it.filter(x=>x.v1).reduce((a,x)=>a+x.v,0)-kes-gss);
+  const cum=vm*(ay-1);
+  const gvh=r2(tax(cum+vm)-tax(cum)),gi=ist(ay),gv=Math.max(0,r2(gvh-gi));
+  const dm=r2(it.filter(x=>x.d).reduce((a,x)=>a+x.v,0)),dh=r2(dm*DMG),di=r2(ASG*DMG),dv=Math.max(0,r2(dh-di));
+  const ded=r2(kes+gss+gv+dv);
+  return {it,brut,km,kes,gss,vm,cum,gvh,gi,gv,dm,dh,di,dv,ded,net:r2(brut-ded),rt:rate(cum+vm)};
+}
+const COL={g:"s-g",e:"s-e",t:"s-t",y:"s-y",x:"s-x"};
+const CH={g:"var(--lime)",e:"repeating-linear-gradient(135deg,#c6ef6a 0 5px,#a9d84a 5px 8px)",t:"var(--coral)",y:"var(--sky)",x:"#e4f5c4"};
+
+function render(){
+  const s={d:+$("der").value,k:+$("kad").value,y:Math.max(0,+$("yil").value||0),kar:$("kar").selectedIndex,gor:+$("gor").value,c06:Math.max(0,+$("c06").value||0),c6:Math.max(0,+$("c6").value||0),aile:$("aile").checked};
+  const ay=+$("ay").value,R=calc(s,ay),vis=R.it.filter(x=>x.v>0);
+  $("who").textContent=`${s.d}/${s.k}, ${s.y} yıl, ${$("kar").value.toLowerCase()}, ${AY[ay-1]} 2026`;
+  $("bar").innerHTML=vis.map(x=>`<div class="seg ${COL[x.c]}" style="width:${x.v/R.brut*100}%" title="${x.n}: ${tl(x.v)}"></div>`).join("");
+  $("cutbar").innerHTML=`<div class="net" style="width:${R.net/R.brut*100}%">Net ${tl(R.net)}</div><div class="ded" style="width:${R.ded/R.brut*100}%" title="Kesintiler"></div>`;
+  $("legend").innerHTML=[...vis].sort((a,b)=>b.v-a.v).map(x=>`<div><i style="background:${CH[x.c]}"></i><span>${x.n}</span><em>${tl(x.v)}</em></div>`).join("");
+  $("tBrut").textContent=tl(R.brut);$("tKes").textContent="− "+tl(R.ded);$("tNet").textContent=tl(R.net);
+  const row=(a,b,c,cls)=>`<tr class="${cls||""}"><td data-l="Kalem">${a}</td><td data-l="Hesap" class="calc">${b}</td><td data-l="Tutar" class="r">${c}</td></tr>`;
+  let h=vis.map(x=>row(`<span class="chip" style="background:${CH[x.c]}"></span>${x.n}<span class="sub">${x.w}</span>`,x.f,tl(x.v))).join("");
+  h+=row("Brüt toplam","",tl(R.brut),"sum");
+  h+=row("Emekli keseneği (%9)<span class='sub'>Matrah: aylık + taban + kıdem + ek gösterge + özel hizmet</span>",`${tl(R.km)} × %9`,"− "+tl(R.kes),"cut");
+  h+=row("Genel sağlık sigortası (%5)",`${tl(R.km)} × %5`,"− "+tl(R.gss),"cut");
+  h+=row(`Gelir vergisi<span class='sub'>Matrah ${tl(R.vm)}, dilim %${R.rt*100}, istisna ${tl(R.gi)}</span>`,`${tl(R.gvh)} − ${tl(R.gi)} istisna`,"− "+tl(R.gv),"cut");
+  h+=row("Damga vergisi<span class='sub'>Aile ve çocuk yardımı hariç</span>",`${tl(R.dm)} × binde 7,59 − ${tl(R.di)}`,"− "+tl(R.dv),"cut");
+  h+=row("Net maaş","",tl(R.net),"net");
+  $("fis").tBodies[0].innerHTML=h;
+  const ok=v=>v?'<span class="y">✓</span>':'<span class="n0">—</span>';
+  $("mx").tBodies[0].innerHTML=R.it.map(x=>`<tr><td><span class="chip" style="background:${CH[x.c]}"></span>${x.n.replace("Başöğretmen","Uzman / başöğretmen").replace(/^Uzman öğretmen tazminatı/,"Uzman / başöğretmen tazminatı")}</td><td>${ok(x.k)}</td><td>${ok(x.v1)}</td><td>${ok(x.d)}</td></tr>`).join("");
+  $("months").innerHTML=AY.map((a,i)=>{const m=calc(s,i+1);return `<div class="mo d${Math.round(m.rt*100)}"><b>${a.slice(0,3)}</b>%${m.rt*100}<span>${Math.round(m.net).toLocaleString("tr-TR")} ₺</span></div>`}).join("");
+}
+const dumb=()=>{
+  const rows=[["Maaş katsayısı",K0,K,"var(--limeD)"],["Taban aylık katsayısı",T0,T,"var(--coralD)"],["Yan ödeme katsayısı",Y0,Y,"var(--skyD)"]];
+  $("dumb").innerHTML=rows.map(([n,a,b,c])=>{const lo=a*.85,hi=b*1.05,p=v=>(v-lo)/(hi-lo)*100;return `<div class="dumb"><div><b>${n}</b><span class="sub">Ocak ${nf(a)} → Temmuz ${nf(b)}</span></div><div class="track"><div class="ln" style="left:${p(a)}%;width:${p(b)-p(a)}%"></div><div class="dot" style="left:${p(a)}%;background:var(--line);border:2px solid ${c}"></div><div class="dot" style="left:${p(b)}%;background:${c}"></div></div><div class="pct" style="color:${c}">+%${nf((b/a-1)*100,2)}</div></div>`}).join("")
+   +`<div class="dumb"><div><b>3600 ek gösterge</b><span class="sub">Gösterge aynı, TL karşılığı büyüdü</span></div><div class="track"></div><div class="pct">${tl(r2(3600*K0))} → ${tl(r2(3600*K))}</div></div>`;
+};
+$("der").addEventListener("change",()=>{fillKad(+$("kad").value);render()});
+["ay","kad","yil","kar","gor","c06","c6","aile"].forEach(id=>$(id).addEventListener("input",render));
+dumb();render();
+}
+</script>
+</body>
+</html>
