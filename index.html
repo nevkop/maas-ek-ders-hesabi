@@ -7,8 +7,8 @@
 <meta name="description" content="Öğretmen maaşı ve ek ders ücretini birkaç seçimle hesaplayın. Önce ek ders muhasebeleşir kuralına uygun, KBS bordrolarıyla doğrulandı.">
 <meta name="author" content="Nevzat KOPARAN">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%231f3d66'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' font-family='sans-serif' fill='%23ffffff'%3E₺%3C/text%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CvLzazkm.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DoU9_KCL.css">
+  <script type="module" crossorigin src="./assets/index-DCni01g6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BPsapcZj.css">
 </head>
 <body>
 <main class="duzen">
@@ -48,7 +48,8 @@
 
       <div class="grup">
         <span class="etk">Aile</span>
-        <label class="anahtar"><input type="checkbox" id="aile"><span>Evliyim, eşim çalışmıyor</span></label>
+        <label class="anahtar"><input type="checkbox" id="aile"><span>Eşim için aile yardımı alıyorum</span></label>
+        <p class="ipucu">Evliyseniz ve eşiniz çalışmıyorsa açın. Eşiniz çalışıyorsa kapalı bırakın. Çocuk yardımını eşlerden yalnızca biri alır.</p>
         <div class="satir2">
           <label class="alan"><span>0–6 yaş çocuk</span>
             <div class="sayac"><button type="button" data-azalt="c06" aria-label="Azalt">−</button><input id="c06" type="number" min="0" max="10" value="0" inputmode="numeric"><button type="button" data-artir="c06" aria-label="Artır">+</button></div>
@@ -77,8 +78,8 @@
           <label><input type="radio" name="ogrenim" value="dr"><span>Doktora</span></label>
         </div>
         <div id="edSik" class="ekders"></div>
-        <details class="acilir">
-          <summary>Diğer ek ders türleri</summary>
+        <details class="acilir" id="edDigerKutu">
+          <summary>Diğer ek ders türleri ve artırımlılar</summary>
           <div id="edDiger" class="ekders"></div>
         </details>
       </div>
@@ -86,7 +87,17 @@
       <details class="acilir grup">
         <summary>Bordroma göre daha kesin hesap</summary>
         <label class="alan"><span>Geçen aylar vergi matrahı (₺)</span><input id="gecen" type="number" min="0" step="0.01" placeholder="Boş bırakılabilir" inputmode="decimal"></label>
-        <p class="ipucu">Maaş bordronuzdaki “Geçen Aylar Vergi Matrahı”. Girilirse gelir vergisi kuruşu kuruşuna çıkar; boşsa tahmin edilir.</p>
+        <p class="ipucu">Maaş bordronuzdaki “Geçen Aylar Vergi Matrahı”. Girilirse gelir vergisi kuruşu kuruşuna çıkar.</p>
+        <label class="alan"><span>…ya da vergi diliminizi seçin</span>
+          <select id="dilimSec">
+            <option value="">Bilmiyorum (tahmin edilsin)</option>
+            <option value="0">%15</option>
+            <option value="1">%20</option>
+            <option value="2">%27</option>
+            <option value="3">%35</option>
+          </select>
+        </label>
+        <p class="ipucu">Matrahı bilmiyorsanız bordronuzdaki gelir vergisi oranını seçin. İkisi de girilirse matrah kullanılır.</p>
         <label class="alan"><span>Ek ders brütü (₺, bordrodan)</span><input id="edElle" type="number" min="0" step="0.01" placeholder="Boş: saatlerden hesaplanır" inputmode="decimal"></label>
         <label class="anahtar"><input type="checkbox" id="mali"><span>Mali sorumlu / taşınır kayıt yetkilisiyim</span></label>
         <label class="alan"><span>Yan ödeme tutarı (₺, bordronuzda farklıysa)</span><input id="yanElle" type="number" min="0" step="0.01" placeholder="Boş: göreve göre hesaplanır" inputmode="decimal"></label>
@@ -150,9 +161,15 @@
         <h2 class="kutu-baslik">Zam olursa maaşım ne olur?</h2>
         <div id="zam"></div>
       </div>
-      <div class="kart">
-        <h2 class="kutu-baslik">Ek ders saat ücreti</h2>
-        <div id="edTablo"></div>
+      <div class="kolon">
+        <div class="kart">
+          <h2 class="kutu-baslik">Ek ders saat ücreti</h2>
+          <div id="edTablo"></div>
+        </div>
+        <div class="kart">
+          <h2 class="kutu-baslik">Asgari ücret ve vergi istisnası</h2>
+          <div id="asgari"></div>
+        </div>
       </div>
     </div>
 
