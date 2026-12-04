@@ -7,12 +7,10 @@
 <meta name="description" content="Öğretmen maaşı ve ek ders ücretini birkaç seçimle hesaplayın. Önce ek ders muhasebeleşir kuralına uygun, KBS bordrolarıyla doğrulandı.">
 <meta name="author" content="Nevzat KOPARAN">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%231f3d66'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' font-family='sans-serif' fill='%23ffffff'%3E₺%3C/text%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-G7WXCBQ7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-7ZPxVl5C.css">
+  <script type="module" crossorigin src="./assets/index-CvLzazkm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DoU9_KCL.css">
 </head>
 <body>
-<div id="sahne" aria-hidden="true"></div>
-
 <main class="duzen">
   <section class="panel" aria-label="Bilgileriniz">
     <header class="baslik">
@@ -113,32 +111,74 @@
     </form>
 
     <footer class="alt">
-      <p>Sonuçlar bilgilendirme amaçlıdır; kesin tutar için KBS bordronuza bakın. Hesap, Kasım 2026 KBS bordrolarıyla doğrulanmıştır.</p>
+      <p>Sonuçlar bilgilendirme amaçlıdır; kesin tutar için KBS bordronuza bakın. Hesap, Kasım ve Aralık 2026 KBS bordrolarıyla doğrulanmıştır.</p>
       <p><a href="./maas-nasil-hesaplanir.html">Maaş nasıl hesaplanır? Adım adım anlatım</a></p>
       <p class="imza">Hazırlayan: <b>Nevzat KOPARAN</b></p>
     </footer>
   </section>
 
-  <section class="sonuc" aria-live="polite" aria-label="Sonuç">
-    <div class="kart">
-      <div class="donem" id="donem"></div>
-      <div class="rakamlar">
+  <section class="sonuc" id="sonuc" aria-label="Sonuç">
+    <div class="kart ozet">
+      <div class="ozet-ust">
+        <div class="donem" id="donem"></div>
+        <div class="eylem">
+          <button type="button" id="dokumAc" class="dugme ikincil">Ayrıntılı döküm</button>
+          <button type="button" id="yazdirBtn" class="dugme">Yazdır</button>
+        </div>
+      </div>
+      <div class="rakamlar" aria-live="polite">
         <div class="r maas"><span>Net maaş</span><b id="nMaas">0 ₺</b></div>
         <div class="r ekders"><span>Net ek ders</span><b id="nEd">0 ₺</b></div>
         <div class="r toplam"><span>Ele geçen toplam</span><b id="nTop">0 ₺</b></div>
       </div>
-      <div class="ayrinti">
-        <h2 class="kutu-baslik">Kesintiler nereden düştü?</h2>
-        <div id="dagilim"></div>
+      <p class="etki" id="etki" aria-live="polite"></p>
+      <p class="uyari" id="uyari" hidden></p>
+    </div>
+
+    <div class="kart">
+      <h2 class="kutu-baslik">Brüt nereye gitti?</h2>
+      <div id="nereye"></div>
+    </div>
+
+    <div class="kart">
+      <h2 class="kutu-baslik">Gelir kalemleri <small>çubuk: brüt maaş içindeki payı</small></h2>
+      <div id="kalemler" class="kalemler"></div>
+    </div>
+
+    <div class="ikili">
+      <div class="kart">
+        <h2 class="kutu-baslik">Zam olursa maaşım ne olur?</h2>
+        <div id="zam"></div>
+      </div>
+      <div class="kart">
+        <h2 class="kutu-baslik">Ek ders saat ücreti</h2>
+        <div id="edTablo"></div>
+      </div>
+    </div>
+
+    <div class="ikili">
+      <div class="kart">
+        <h2 class="kutu-baslik">Vergi diliminiz</h2>
+        <div id="dilim"></div>
+      </div>
+      <div class="kart">
         <h2 class="kutu-baslik">Asgari ücret vergi istisnası</h2>
         <div id="istisna"></div>
       </div>
-      <div class="lejant"><span><i class="c-maas"></i>Maaş</span><span><i class="c-ed"></i>Ek ders</span><span><i class="c-kes"></i>Kesinti</span><span><i class="c-ist"></i>İstisna</span></div>
-      <p class="uyari" id="uyari" hidden></p>
-      <button type="button" id="dokumAc" class="dugme">Ayrıntılı döküm</button>
     </div>
+    <p class="imza sonuc-imza">Hazırlayan: <b>Nevzat KOPARAN</b></p>
   </section>
 </main>
+
+<div class="mobil-cubuk" id="mobilCubuk">
+  <div><span>Net maaş</span><b id="mMaas">0 ₺</b></div>
+  <div><span>Net ek ders</span><b id="mEd">0 ₺</b></div>
+  <div class="t"><span>Toplam</span><b id="mTop">0 ₺</b></div>
+  <a href="#sonuc" class="m-git">Sonuçlar ↓</a>
+  <p class="etki" id="mEtki"></p>
+</div>
+
+<div id="yazdir" class="yazdir"></div>
 
 <dialog id="dokum" aria-labelledby="dokumBaslik">
   <form method="dialog" class="dokum-ust"><h2 id="dokumBaslik">Ayrıntılı döküm</h2><button class="kapat" aria-label="Kapat">✕</button></form>
